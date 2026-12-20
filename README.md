@@ -1,0 +1,33 @@
+# ApiClo client examples
+
+[Русский](README_RU.md) · [简体中文](README_ZH.md)
+
+Examples for using your ApiClo API key with coding clients and calculating token costs. These are project-maintained examples, based on public documentation. They require your own ApiClo account and a model enabled for it. Configurations were reviewed against the linked guides; authenticated end-to-end runs remain to be conducted.
+
+## Quick start
+
+Never commit an API key. Set the required environment variable locally and choose an exact model ID from the [model catalog](https://apiclo.com/models). Start with a small request to check model and tool support. A separate client subscription is governed by that client.
+
+| Client | Configuration | Reference |
+|---|---|---|
+| Claude Code | [claude-code.sh](claude-code.sh) | [Setup](https://apiclo.com/knowledge/claude-code-api) |
+| Codex CLI | [codex.config.toml](codex.config.toml); set APICLAUDE_API_KEY | [Setup](https://apiclo.com/knowledge/codex-custom-api) |
+| OpenCode | [opencode.json](opencode.json); set APICLAUDE_API_KEY | [Provider docs](https://opencode.ai/docs/providers) |
+| Cursor | Supported custom OpenAI base URL, https://apiclo.com/v1, ApiClo key; availability depends on version and feature | [Setup](https://apiclo.com/knowledge/cursor) |
+| Cline | OpenAI Compatible, https://apiclo.com/v1, key, exact model ID | [Setup](https://apiclo.com/knowledge/vscode-agent-api) |
+| Roo Code | OpenAI Compatible, https://apiclo.com/v1, key, exact model ID | [Setup](https://apiclo.com/knowledge/vscode-agent-api) |
+| Trae | Custom model, OpenAI-compatible base URL https://apiclo.com/v1 when supported | [Setup](https://apiclo.com/knowledge/trae-api) |
+| Goose | Custom OpenAI-compatible provider; full endpoint https://apiclo.com/v1/chat/completions if the field asks for a full URL | [Setup](https://apiclo.com/knowledge/goose-api) |
+
+Claude Code example uses the Messages API and Codex uses Responses. Other integrations should follow the client/provider protocol documented for that model.
+
+## Token cost estimator
+
+Run with Python 3 (standard library only, no API key required).
+
+```bash
+python cost.py gpt-6.3-astra --input 4000 --read 16000 --output 2000
+```
+
+Reads published prices from [pricing.json](https://apiclo.com/pricing.json). Input, read, write, and output counts must be mutually exclusive based on the provider's documented usage. An estimate uses catalog rates, and actual billing may vary by account, routing and tariff. No inference request is made.
+

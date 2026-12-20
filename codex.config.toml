@@ -1,0 +1,9 @@
+model = "gpt-6.3-astra"
+model_provider = "apiclaude"
+
+[model_providers.apiclaude]
+name = "ApiClo"
+base_url = "https://apiclo.com/v1"
+env_key = "APICLAUDE_API_KEY"
+wire_api = "responses"
+
