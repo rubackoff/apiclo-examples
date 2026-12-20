@@ -24,3 +24,7 @@ python cost.py gpt-6.3-astra --input 4000 --read 16000 --output 2000
 
 脚本从 [公开价目表](https://apiclo.com/pricing.json) 读取价格，不发送模型请求。普通输入、缓存读取及写入数量不可重复计算。实际费用由账户、模型和路由决定。
 
+
+## 技术教程
+
+[Claude Code 与 Codex 接入及缓存成本计算](docs/coding-setup-zh.md)。

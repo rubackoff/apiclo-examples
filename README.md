@@ -31,3 +31,7 @@ python cost.py gpt-6.3-astra --input 4000 --read 16000 --output 2000
 
 Reads published prices from [pricing.json](https://apiclo.com/pricing.json). Input, read, write, and output counts must be mutually exclusive based on the provider's documented usage. An estimate uses catalog rates, and actual billing may vary by account, routing and tariff. No inference request is made.
 
+
+## Cost guide
+
+[Prompt-cache cost calculation](docs/cache-cost-en.md).
