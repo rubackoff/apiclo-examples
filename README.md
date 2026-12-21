@@ -41,7 +41,23 @@ python cost.py gpt-6.3-astra --input 4000 --read 16000 --output 2000
 
 Reads published prices from [pricing.json](https://apiclo.com/pricing.json). Input, read, write, and output counts must be mutually exclusive based on the provider's documented usage. An estimate uses catalog rates, and actual billing may vary by account, routing and tariff. No inference request is made.
 
+## What does an accepted code change cost?
 
-## Cost guide
+Suppose a coding agent tries five tasks. Four patches pass review. Across all five tasks the agent makes eight billable calls, including retries and the failed task. For this example each call uses 10,000 uncached input tokens and 2,000 output tokens.
 
-[Prompt-cache cost calculation](docs/cache-cost-en.md).
+Run either estimate from the repository root. Each command prices the **whole batch** against the current public catalog. It requires internet access and makes no paid model calls.
+
+```bash
+python cost.py deepseek-v4.1-flash-1214 --input 80000 --output 16000
+python cost.py glm-5.4 --input 80000 --output 16000
+```
+
+At the rates checked on 21 December 2026, the DeepSeek batch cost an estimated **$0.01264**. Divide by four accepted changes to get **$0.00316 per change**. The same token counts for GLM cost **$0.01568**, or **$0.00392 per change**. These are hypothetical workloads. We did not measure model success rates.
+
+For a real comparison, add up all billed attempts for each model separately. If no patch passes, report the total spend and zero accepted changes. [How to count retries and cache charges](https://apiclo.com/knowledge/agent-task-cost).
+
+## Related guides
+
+- [When to include `/v1` in a client’s base URL](https://apiclo.com/knowledge/api-base-url)
+- [How the shared balance works across chat, Telegram and API calls](https://apiclo.com/knowledge/shared-balance)
+- [Prompt-cache cost calculation](docs/cache-cost-en.md)

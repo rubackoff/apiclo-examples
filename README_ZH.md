@@ -36,7 +36,23 @@ python cost.py gpt-6.3-astra --input 4000 --read 16000 --output 2000
 
 脚本从 [公开价目表](https://apiclo.com/pricing.json) 读取价格，不发送模型请求。普通输入、缓存读取及写入数量不可重复计算。实际费用由账户、模型和路由决定。
 
+## 每次通过验收的代码修改要花多少钱？
 
-## 技术教程
+假设编程智能体处理了 5 个任务，其中 4 个通过了验收。把重试和未完成的任务也算在内，一共调用了 8 次 API。假设每次调用都用了 10,000 个未命中缓存的输入 token 和 2,000 个输出 token。
 
-[Claude Code 与 Codex 接入及缓存成本计算](docs/coding-setup-zh.md)。
+在仓库根目录运行以下任意一条命令，即可按当前公开价格估算 **8 次调用的总费用**。脚本需要联网读取价目表，无需 API 密钥，也不会调用付费模型。
+
+```bash
+python cost.py deepseek-v4.1-flash-1214 --input 80000 --output 16000
+python cost.py glm-5.4 --input 80000 --output 16000
+```
+
+按 2026 年 12 月 21 日的价格计算，DeepSeek 的总费用为 **0.01264 美元**。除以 4 次通过验收的修改，平均每次为 **0.00316 美元**。按相同的 token 用量计算，GLM 的总费用为 **0.01568 美元**，平均每次为 **0.00392 美元**。这里的任务数和重试次数均为假设值，不能用来判断模型的实际成功率。
+
+实际对比时，请按模型分别汇总所有计费调用。如果没有任何修改通过验收，请记录总费用和通过数 0，避免除以零。[如何计算重试和缓存费用](https://apiclo.com/knowledge/agent-task-cost?lang=zh)。
+
+## 相关教程
+
+- [API 中转地址末尾要不要加 `/v1`？](https://apiclo.com/knowledge/api-base-url?lang=zh)
+- [网页聊天、Telegram 和 API 如何共用余额？](https://apiclo.com/knowledge/shared-balance?lang=zh)
+- [Claude Code 与 Codex 接入及缓存成本计算](docs/coding-setup-zh.md)
