@@ -4,6 +4,27 @@
 
 使用自定义 API 接入 Claude Code、Codex CLI、OpenCode、Cursor、Cline、Roo Code、Trae 和 Goose。请使用自己的 ApiClo API 密钥与账户可用的准确模型 ID。示例根据公开文档整理，客户端的完整联调仍需验证。
 
+
+## Claude Opus 5.6 与 Sonnet 5.6 API 接入
+
+[Anthropic 于 2026 年 12 月 21 日发布两款模型](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)。以下是当天核对的 ApiClo 准确模型 ID 与每百万 token 美元费率：
+
+| API 模型 ID | 输入 | 输出 | 缓存读取 | 缓存写入 5 分钟 | 缓存写入 1 小时 |
+|---|---:|---:|---:|---:|---:|
+| `claude-opus-5-6` | $1.20 | $3.00 | $0.15 | $1.50 | $2.40 |
+| `claude-sonnet-5-6` | $0.80 | $2.50 | $0.08 | $1.00 | $1.60 |
+
+按照 [Claude Code 中文接入教程](https://apiclo.com/knowledge/claude-code-api?lang=zh)，将 `ANTHROPIC_BASE_URL` 设为 `https://apiclo.com`，并使用自己的 ApiClo API 密钥。将准确模型 ID 设为 `ANTHROPIC_MODEL`。通过 `/v1/models` 核对账户可用模型。标准 Claude 线路可能因保护机制或容量情况使用备用路由。
+
+假设一次请求有 10,000 个普通输入 token 和 2,000 个输出 token，可按当前价目表估算两款模型的费用：
+
+```bash
+python cost.py claude-opus-5-6 --input 10000 --output 2000
+python cost.py claude-sonnet-5-6 --input 10000 --output 2000
+```
+
+发布当日的估算分别为 0.018 美元和 0.013 美元。脚本仅读取 [公开价目表](https://apiclo.com/pricing.json)，无需密钥，也不会调用付费模型。实际任务成本取决于 token 用量、重试和提示缓存。ApiClo 是独立 API 中转平台.
+
 ## 如何发送第一个 API 请求？
 
 将密钥保存在环境变量 `APICLO_API_KEY` 中，在当前目录任选一个示例运行。每个示例都会向 [DeepSeek V4.1 Flash](https://apiclo.com/knowledge/deepseek-glm-qwen-kimi-api?lang=zh) 发送一次付费请求，模型 ID 为 `deepseek-v4.1-flash-1214`。请先确认账户有权使用该模型，并查看[当前价格](https://apiclo.com/pricing?lang=zh)。

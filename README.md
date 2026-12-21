@@ -4,6 +4,27 @@
 
 Examples for using your ApiClo API key with coding clients and calculating token costs. These are project-maintained examples, based on public documentation. They require your own ApiClo account and a model enabled for it. Configurations were reviewed against the linked guides; authenticated end-to-end runs remain to be conducted.
 
+
+## Claude Opus 5.6 and Sonnet 5.6 API
+
+[Anthropic announced both models](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) on December 21, 2026. ApiClo publishes the following exact model IDs and rates (USD per million tokens, checked on the launch date):
+
+| API model ID | Input | Output | Cache read | Cache write 5m | Cache write 1h |
+|---|---:|---:|---:|---:|---:|
+| `claude-opus-5-6` | $1.20 | $3.00 | $0.15 | $1.50 | $2.40 |
+| `claude-sonnet-5-6` | $0.80 | $2.50 | $0.08 | $1.00 | $1.60 |
+
+For Claude Code, use `ANTHROPIC_BASE_URL=https://apiclo.com` and your own ApiClo key following the [configuration guide](https://apiclo.com/knowledge/claude-code-api). Select either ID as `ANTHROPIC_MODEL`. Check account availability through `/v1/models`. Standard Claude routes may have protective or capacity-related fallback.
+
+Compare a hypothetical 10,000 fresh input tokens and 2,000 output tokens at each model's current rates:
+
+```bash
+python cost.py claude-opus-5-6 --input 10000 --output 2000
+python cost.py claude-sonnet-5-6 --input 10000 --output 2000
+```
+
+At launch these figures are $0.018 and $0.013 respectively. The estimator only reads the [live price catalog](https://apiclo.com/pricing.json) and makes no inference requests. Actual task cost depends on token usage, retries and cache charges. ApiClo is an independent gateway.
+
 ## First text request
 
 Set `APICLO_API_KEY` privately in your environment. Run **one** example from this folder. Each sends a billable request to [DeepSeek V4.1 Flash](https://apiclo.com/knowledge/deepseek-glm-qwen-kimi-api) using the exact ID `deepseek-v4.1-flash-1214`. Check [current rates](https://apiclo.com/pricing) and account access first.
