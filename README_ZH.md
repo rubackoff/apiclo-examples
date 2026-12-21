@@ -25,6 +25,8 @@ python cost.py claude-sonnet-5-6 --input 10000 --output 2000
 
 发布当日的估算分别为 0.018 美元和 0.013 美元。脚本仅读取 [公开价目表](https://apiclo.com/pricing.json)，无需密钥，也不会调用付费模型。实际任务成本取决于 token 用量、重试和提示缓存。ApiClo 是独立 API 中转平台.
 
+模型专题页与实时费率 — [Claude Opus 5.6](https://apiclo.com/models/claude-opus-5-6?lang=zh) · [Claude Sonnet 5.6](https://apiclo.com/models/claude-sonnet-5-6?lang=zh).
+
 ## 如何发送第一个 API 请求？
 
 将密钥保存在环境变量 `APICLO_API_KEY` 中，在当前目录任选一个示例运行。每个示例都会向 [DeepSeek V4.1 Flash](https://apiclo.com/knowledge/deepseek-glm-qwen-kimi-api?lang=zh) 发送一次付费请求，模型 ID 为 `deepseek-v4.1-flash-1214`。请先确认账户有权使用该模型，并查看[当前价格](https://apiclo.com/pricing?lang=zh)。

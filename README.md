@@ -25,6 +25,8 @@ python cost.py claude-sonnet-5-6 --input 10000 --output 2000
 
 At launch these figures are $0.018 and $0.013 respectively. The estimator only reads the [live price catalog](https://apiclo.com/pricing.json) and makes no inference requests. Actual task cost depends on token usage, retries and cache charges. ApiClo is an independent gateway.
 
+Model pages and live rates — [Claude Opus 5.6](https://apiclo.com/models/claude-opus-5-6) · [Claude Sonnet 5.6](https://apiclo.com/models/claude-sonnet-5-6).
+
 ## First text request
 
 Set `APICLO_API_KEY` privately in your environment. Run **one** example from this folder. Each sends a billable request to [DeepSeek V4.1 Flash](https://apiclo.com/knowledge/deepseek-glm-qwen-kimi-api) using the exact ID `deepseek-v4.1-flash-1214`. Check [current rates](https://apiclo.com/pricing) and account access first.
