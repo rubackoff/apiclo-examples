@@ -4,6 +4,18 @@
 
 Настройки Claude Code, Codex CLI, OpenCode, Cursor, Cline, Roo Code, Trae и Goose через ApiClo. Используйте собственный API-ключ и доступный вашему аккаунту точный ID модели. Примеры сверены с открытыми руководствами, авторизованные проверки в клиентах ещё требуются.
 
+## Первый текстовый запрос
+
+Задайте ключ в переменной окружения `APICLO_API_KEY` и запустите **один** пример из этой папки. Каждый отправляет платный запрос к [DeepSeek V4.1 Flash](https://apiclo.com/knowledge/deepseek-glm-qwen-kimi-api?lang=ru) с ID `deepseek-v4.1-flash-1214`. Сначала проверьте доступ к модели и [текущую цену](https://apiclo.com/pricing?lang=ru).
+
+- [Python 3.9+](chat.py) — `python chat.py`
+- [Node.js 18+](chat.mjs) — `node chat.mjs`
+- [POSIX shell с curl 7.55+](chat.sh) — `sh chat.sh`
+
+Python и Node выводят ответ модели. curl возвращает JSON с текстом в `choices[0].message.content`. При HTTP 401 проверьте ключ, при 429 подождите перед повтором. Не отправляйте ключ другим людям и не сохраняйте его в Git.
+
+## Настройка клиентов
+
 | Клиент | Настройка |
 |---|---|
 | Claude Code | [claude-code.sh](claude-code.sh), [документация](https://apiclo.com/knowledge/claude-code-api?lang=ru) |

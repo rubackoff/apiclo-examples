@@ -4,6 +4,16 @@
 
 Examples for using your ApiClo API key with coding clients and calculating token costs. These are project-maintained examples, based on public documentation. They require your own ApiClo account and a model enabled for it. Configurations were reviewed against the linked guides; authenticated end-to-end runs remain to be conducted.
 
+## First text request
+
+Set `APICLO_API_KEY` privately in your environment. Run **one** example from this folder. Each sends a billable request to [DeepSeek V4.1 Flash](https://apiclo.com/knowledge/deepseek-glm-qwen-kimi-api) using the exact ID `deepseek-v4.1-flash-1214`. Check [current rates](https://apiclo.com/pricing) and account access first.
+
+- [Python 3.9+](chat.py) — `python chat.py`
+- [Node.js 18+](chat.mjs) — `node chat.mjs`
+- [POSIX shell with curl 7.55+](chat.sh) — `sh chat.sh`
+
+Python and Node print the reply. curl prints the JSON response, including `choices[0].message.content`. For HTTP 401 check the key. For 429 wait before retrying. Never share the key or commit it to Git.
+
 ## Quick start
 
 Never commit an API key. Set the required environment variable locally and choose an exact model ID from the [model catalog](https://apiclo.com/models). Start with a small request to check model and tool support. A separate client subscription is governed by that client.

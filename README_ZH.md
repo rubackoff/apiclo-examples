@@ -4,6 +4,18 @@
 
 使用自定义 API 接入 Claude Code、Codex CLI、OpenCode、Cursor、Cline、Roo Code、Trae 和 Goose。请使用自己的 ApiClo API 密钥与账户可用的准确模型 ID。示例根据公开文档整理，客户端的完整联调仍需验证。
 
+## 如何发送第一个 API 请求？
+
+将密钥保存在环境变量 `APICLO_API_KEY` 中，在当前目录任选一个示例运行。每个示例都会向 [DeepSeek V4.1 Flash](https://apiclo.com/knowledge/deepseek-glm-qwen-kimi-api?lang=zh) 发送一次付费请求，模型 ID 为 `deepseek-v4.1-flash-1214`。请先确认账户有权使用该模型，并查看[当前价格](https://apiclo.com/pricing?lang=zh)。
+
+- [Python 3.9+](chat.py) — `python chat.py`
+- [Node.js 18+](chat.mjs) — `node chat.mjs`
+- [POSIX shell 和 curl 7.55+](chat.sh) — `sh chat.sh`
+
+Python 和 Node 直接输出模型回复。curl 输出 JSON，回复正文位于 `choices[0].message.content`。遇到 HTTP 401 时请检查密钥，遇到 429 时请稍后重试。请勿分享密钥或将其提交到 Git。
+
+## 客户端配置
+
 | 客户端 | 配置 |
 |---|---|
 | Claude Code | [配置示例](claude-code.sh)，[接入文档](https://apiclo.com/knowledge/claude-code-api?lang=zh) |
