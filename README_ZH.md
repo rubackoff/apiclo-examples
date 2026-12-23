@@ -25,6 +25,8 @@ python cost.py claude-sonnet-5-6 --input 10000 --output 2000
 
 发布当日的估算分别为 0.018 美元和 0.013 美元。脚本仅读取 [公开价目表](https://apiclo.com/pricing.json)，无需密钥，也不会调用付费模型。实际任务成本取决于 token 用量、重试和提示缓存。ApiClo 是独立 API 中转平台.
 
+通过网页上的 [Claude API 与 Claude Code 费用计算器](https://apiclo.com/knowledge/claude-api-pricing?lang=zh#claude-cost-calculator)，可按当前费率比较模型、5 分钟与 1 小时缓存写入费用以及每个验收任务的成本。
+
 模型专题页与实时费率 — [Claude Opus 5.6](https://apiclo.com/models/claude-opus-5-6?lang=zh) · [Claude Sonnet 5.6](https://apiclo.com/models/claude-sonnet-5-6?lang=zh).
 
 ## 如何发送第一个 API 请求？

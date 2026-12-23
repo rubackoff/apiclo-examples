@@ -25,6 +25,8 @@ python cost.py claude-sonnet-5-6 --input 10000 --output 2000
 
 At launch these figures are $0.018 and $0.013 respectively. The estimator only reads the [live price catalog](https://apiclo.com/pricing.json) and makes no inference requests. Actual task cost depends on token usage, retries and cache charges. ApiClo is an independent gateway.
 
+Use the [Claude API and Claude Code cost calculator](https://apiclo.com/knowledge/claude-api-pricing#claude-cost-calculator) in your browser to compare current model rates, 5-minute and 1-hour cache writes, and cost per accepted task.
+
 Model pages and live rates — [Claude Opus 5.6](https://apiclo.com/models/claude-opus-5-6) · [Claude Sonnet 5.6](https://apiclo.com/models/claude-sonnet-5-6).
 
 ## First text request

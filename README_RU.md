@@ -25,6 +25,8 @@ python cost.py claude-sonnet-5-6 --input 10000 --output 2000
 
 На дату запуска оценки составляют $0.018 и $0.013 соответственно. Калькулятор читает только [публичный прайс](https://apiclo.com/pricing.json) и не вызывает модели. Стоимость принятой задачи зависит от токенов, повторных попыток и кэша. ApiClo — независимый API-шлюз.
 
+[Калькулятор стоимости Claude API и Claude Code](https://apiclo.com/knowledge/claude-api-pricing?lang=ru#claude-cost-calculator) в браузере сравнивает актуальные тарифы, запись кэша на 5 минут и 1 час и стоимость принятой задачи.
+
 Модельные страницы и актуальные тарифы — [Claude Opus 5.6](https://apiclo.com/models/claude-opus-5-6?lang=ru) · [Claude Sonnet 5.6](https://apiclo.com/models/claude-sonnet-5-6?lang=ru).
 
 ## Первый текстовый запрос

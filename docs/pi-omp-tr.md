@@ -51,6 +51,6 @@ Pi yapılandırması resmi JSON şemasıyla doğrulandı, OMP YAML dosyası ayr�
 - [Pi model belgeleri](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md)
 - [OMP model belgeleri](https://github.com/can1357/oh-my-pi/blob/main/docs/models.md)
 - [ApiClo Türkçe OMP rehberi](https://apiclo.com/knowledge/oh-my-pi-api?lang=tr)
-- [ApiClo Claude API fiyat karşılaştırması](https://apiclo.com/knowledge/claude-api-pricing?lang=tr)
+- [ApiClo Claude API ve Claude Code maliyet hesaplayıcı](https://apiclo.com/knowledge/claude-api-pricing?lang=tr#claude-cost-calculator)
 
 Bu depo bağımsız API ağ geçidi ApiClo projesi tarafından yönetilir.
