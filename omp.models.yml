@@ -1,0 +1,15 @@
+providers:
+  apiclo:
+    baseUrl: https://apiclo.com/v1
+    api: openai-completions
+    apiKey: APICLO_API_KEY
+    models:
+      - id: claude-sonnet-5-6
+        name: Claude Sonnet 5.6
+        input: [text]
+      - id: claude-opus-5-6
+        input: [text]
+      - id: deepseek-v4.1-flash-1214
+        input: [text]
+      - id: glm-5.4
+        input: [text]

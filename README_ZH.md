@@ -79,3 +79,16 @@ python cost.py glm-5.4 --input 80000 --output 16000
 - [API 中转地址末尾要不要加 `/v1`？](https://apiclo.com/knowledge/api-base-url?lang=zh)
 - [网页聊天、Telegram 和 API 如何共用余额？](https://apiclo.com/knowledge/shared-balance?lang=zh)
 - [Claude Code 与 Codex 接入及缓存成本计算](docs/coding-setup-zh.md)
+
+## Pi 与 Oh My Pi（OMP）自定义 API 配置
+
+两个配置文件包含公开目录中的四个准确模型 ID：Claude Sonnet 5.6、Claude Opus 5.6、DeepSeek V4.1 Flash 1214 和 GLM 5.4。初次测试建议使用文本。
+
+| 客户端 | 合并至现有文件 | 配置示例 | 选择模型 |
+|---|---|---|---|
+| Pi | ~/.pi/agent/models.json | [pi.models.json](pi.models.json) | /model |
+| Oh My Pi | ~/.omp/agent/models.yml | [omp.models.yml](omp.models.yml) | omp models find apiclo；/model |
+
+在启动客户端的终端中设置 APICLO_API_KEY。Pi 的 JSON 使用 `$APICLO_API_KEY`，OMP 的 YAML 仅填写变量名。保留已有供应商。请在账户中核对准确模型 ID 和实际费用。示例已按照当前文档与公开目录检查，未执行付费模型调用。
+
+[Pi 中文接入](https://apiclo.com/knowledge/pi-api?lang=zh) · [OMP 中文接入](https://apiclo.com/knowledge/oh-my-pi-api?lang=zh) · [实时价格](https://apiclo.com/pricing?lang=zh)。

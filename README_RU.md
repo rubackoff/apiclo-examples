@@ -79,3 +79,16 @@ python cost.py glm-5.4 --input 80000 --output 16000
 - [Когда добавлять `/v1` к базовому адресу](https://apiclo.com/knowledge/api-base-url?lang=ru)
 - [Как устроен единый баланс для чата, Telegram и API](https://apiclo.com/knowledge/shared-balance?lang=ru)
 - [Расчёт стоимости Prompt Cache](docs/cache-cost-ru.md)
+
+## Собственные модели для Pi и Oh My Pi (OMP)
+
+Два конфигурационных файла с четырьмя точными ID публичного каталога: Claude Sonnet 5.6, Claude Opus 5.6, DeepSeek V4.1 Flash 1214 и GLM 5.4. Первый тест выполняйте с текстом.
+
+| Клиент | Добавить в существующий файл | Пример | Выбор |
+|---|---|---|---|
+| Pi | ~/.pi/agent/models.json | [pi.models.json](pi.models.json) | /model |
+| Oh My Pi | ~/.omp/agent/models.yml | [omp.models.yml](omp.models.yml) | omp models find apiclo; /model |
+
+Задайте APICLO_API_KEY в терминале запуска. В Pi используется `$APICLO_API_KEY`, в OMP — имя переменной без знака доллара. Сохраните остальных провайдеров. Проверьте точный ID и фактическую стоимость в кабинете. Конфигурации сверены с документацией и публичным каталогом; оплачиваемые запросы при этой проверке не отправлялись.
+
+[Pi](https://apiclo.com/knowledge/pi-api?lang=ru) · [Oh My Pi](https://apiclo.com/knowledge/oh-my-pi-api?lang=ru) · [Тарифы](https://apiclo.com/pricing?lang=ru).

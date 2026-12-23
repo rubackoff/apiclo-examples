@@ -84,3 +84,16 @@ For a real comparison, add up all billed attempts for each model separately. If 
 - [When to include `/v1` in a client’s base URL](https://apiclo.com/knowledge/api-base-url)
 - [How the shared balance works across chat, Telegram and API calls](https://apiclo.com/knowledge/shared-balance)
 - [Prompt-cache cost calculation](docs/cache-cost-en.md)
+
+## Pi and Oh My Pi (OMP) custom model files
+
+These are text-first configurations for four exact model IDs in the current public catalog: Claude Sonnet 5.6, Claude Opus 5.6, DeepSeek V4.1 Flash 1214 and GLM 5.4.
+
+| Client | Merge into existing file | Configuration | Selection |
+|---|---|---|---|
+| Pi coding agent | ~/.pi/agent/models.json | [pi.models.json](pi.models.json) | /model |
+| Oh My Pi | ~/.omp/agent/models.yml | [omp.models.yml](omp.models.yml) | omp models find apiclo; /model |
+
+Set APICLO_API_KEY in the terminal where you start the client. Keep existing providers. Pi uses `$APICLO_API_KEY` in JSON and OMP uses the bare variable name in YAML. Begin with a short text task and confirm the exact model ID and actual charge in your account. The fixtures were checked against current documentation and the public catalog; authenticated model calls were not performed.
+
+[Pi setup](https://apiclo.com/knowledge/pi-api) · [OMP setup](https://apiclo.com/knowledge/oh-my-pi-api) · [Current token rates](https://apiclo.com/pricing).
