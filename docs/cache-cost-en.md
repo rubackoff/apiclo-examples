@@ -1,6 +1,6 @@
 # Estimating prompt-cache costs for coding APIs
 
-ApiClo publishes catalog prices in its [pricing.json](https://apiclo.com/pricing.json) endpoint. This example uses catalog rates observed on December 20, 2026. Actual usage, model routing and account-specific rates may differ.
+ApiClo publishes catalog prices in its [pricing.json](https://apiclo.com/pricing.json) endpoint. This example uses public Claude tariff V3 and other catalog rates observed on December 23, 2026. Actual usage, model routing and account-specific rates may differ.
 
 ## Separate the token categories
 
@@ -8,11 +8,15 @@ Given ordinary input, cache-read, cache-write and output token counts, multiply 
 
 | Exact model ID | Input USD/M | Output USD/M | Cache read USD/M | Cache write USD/M |
 |---|---:|---:|---:|---:|
-| claude-sonnet-5-5 | 0.40 | 2.00 | 0.15 | 0.9923 |
-| claude-fable-5-2 | 1.60 | 8.00 | 0.30 | 3.969 |
+| claude-sonnet-5-6 | 0.80 | 2.50 | 0.08 | 1.00 |
+| claude-opus-5-6 | 1.20 | 3.00 | 0.15 | 1.50 |
+| claude-sonnet-5-5 | 0.80 | 2.50 | 0.08 | 1.00 |
+| claude-fable-5-2 | 2.40 | 6.00 | 0.30 | 3.00 |
 | gpt-6.3-astra | 0.60 | 0.60 | 0.15 | 0.75 |
 | deepseek-v4.1-flash-1214 | 0.09 | 0.34 | 0.02 | — |
 | glm-5.4 | 0.12 | 0.38 | 0.065 | — |
+
+The Claude write column shows the 5-minute rate; one-hour rates are separate in pricing.json.
 
 For example, 4,000 ordinary input tokens, 16,000 cache-read tokens and 2,000 output tokens on the listed GPT-6.3 Astra route cost an estimated $0.006, before any cache-write charges.
 
