@@ -81,6 +81,8 @@ At the rates checked on 21 December 2026, the DeepSeek batch cost an estimated *
 
 For a real comparison, add up all billed attempts for each model separately. If no patch passes, report the total spend and zero accepted changes. [How to count retries and cache charges](https://apiclo.com/knowledge/agent-task-cost).
 
+- [Seven-model worked comparison and task-level measurement worksheet](docs/accepted-task-cost.md)
+
 ## Related guides
 
 - [When to include `/v1` in a client’s base URL](https://apiclo.com/knowledge/api-base-url)

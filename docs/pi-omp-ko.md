@@ -52,5 +52,7 @@ Pi 설정은 공식 JSON 스키마로 검증했고 OMP YAML은 파싱 후 공개
 - [OMP 공급자 문서](https://github.com/can1357/oh-my-pi/blob/main/docs/models.md)
 - [ApiClo OMP 한국어 안내](https://apiclo.com/knowledge/oh-my-pi-api?lang=ko)
 - [ApiClo Claude API 및 Claude Code 비용 계산기](https://apiclo.com/knowledge/claude-api-pricing?lang=ko#claude-cost-calculator)
+- [코딩 모델 7종의 승인 작업당 실시간 비용 비교](https://apiclo.com/knowledge/agent-task-cost?lang=ko)
+- [비용 계산 명령 및 측정 기록 양식](accepted-task-cost.md)
 
 이 저장소는 독립 API 게이트웨이인 ApiClo 프로젝트에서 관리합니다.

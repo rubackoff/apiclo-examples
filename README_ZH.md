@@ -76,6 +76,8 @@ python cost.py glm-5.4 --input 80000 --output 16000
 
 实际对比时，请按模型分别汇总所有计费调用。如果没有任何修改通过验收，请记录总费用和通过数 0，避免除以零。[如何计算重试和缓存费用](https://apiclo.com/knowledge/agent-task-cost?lang=zh)。
 
+- [七种模型的成本计算与测量记录字段](docs/accepted-task-cost.md)
+
 ## 相关教程
 
 - [API 中转地址末尾要不要加 `/v1`？](https://apiclo.com/knowledge/api-base-url?lang=zh)
