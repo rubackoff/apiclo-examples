@@ -97,3 +97,5 @@ These are text-first configurations for four exact model IDs in the current publ
 Set APICLO_API_KEY in the terminal where you start the client. Keep existing providers. Pi uses `$APICLO_API_KEY` in JSON and OMP uses the bare variable name in YAML. Begin with a short text task and confirm the exact model ID and actual charge in your account. The fixtures were checked against current documentation and the public catalog; authenticated model calls were not performed.
 
 [Pi setup](https://apiclo.com/knowledge/pi-api) · [OMP setup](https://apiclo.com/knowledge/oh-my-pi-api) · [Current token rates](https://apiclo.com/pricing).
+
+한국어 / Türkçe: [Pi와 OMP 설정](docs/pi-omp-ko.md) · [Pi ve OMP yapılandırması](docs/pi-omp-tr.md).
